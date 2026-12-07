@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKUSTA.AI — AI Brand Commercials, Product Visuals &amp; Cinematic Films</title>
+  <meta name="description" content="Akusta.ai — AI video production & visual direction studio specializing in brand commercials, AI UGC ads, product photography, and cinematic AI films." />
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#080808',
+            card: '#111111',
+            ink: '#FFFFFF',
+            muted: '#8A8A8A',
+            line: '#222222',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #080808;
+      color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle monochrome dot grid for missing local-file placeholders */
+    .editorial-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* Hide scrollbar on horizontal filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink font-sans selection:bg-ink selection:text-bg overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. MINIMAL STICKY HEADER
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-bg/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-semibold text-base sm:text-lg tracking-[0.14em] uppercase text-ink">
+        AKUSTA.AI
+      </a>
+
+      <nav class="flex items-center gap-6 sm:gap-8">
+        <a href="#work" class="text-xs sm:text-sm text-muted hover:text-ink transition-colors">
+          Work
+        </a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-ink text-bg text-xs sm:text-sm font-medium hover:bg-neutral-200 transition-colors">
+          Start a Project
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. HERO SECTION
+    =================================================================== -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line bg-card mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-muted">
+            AI Video Production &amp; Visual Direction
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.06] text-ink mb-6">
+          Hyper-realistic AI brand ads, product visuals &amp; cinematic films.
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-10">
+          Previously produced for a <span class="text-ink font-medium">1M+ view/month</span> AI brand.
+          Zero shoots. Zero logistics.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <a href="#work" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-ink text-bg text-sm font-medium hover:bg-neutral-200 transition-colors">
+            Explore Selected Work
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-line text-ink text-sm font-medium hover:border-ink/40 transition-colors">
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. NATURAL-ASPECT-RATIO MASONRY PORTFOLIO
+    =================================================================== -->
+    <section id="work" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-line">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">Selected Work</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Commercials, Films &amp; Stills
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter portfolio items">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Responsive Multi-Column Masonry Grid (1 col mobile, 2 tablet, 3 desktop) -->
+      <div id="portfolio-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+        <!-- Injected by JS from PORTFOLIO_ITEMS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. NETLIFY-READY CONTACT SECTION
+    =================================================================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-line">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5">
+          <p class="font-mono text-xs uppercase tracking-widest text-muted mb-3">Start a Project</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink mb-4">
+            Ready to produce your next AI campaign?
+          </h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-8">
+            Share your brand, product, or creative brief below. We’ll get back to you within 24–48 hours with a concept and production timeline.
+          </p>
+
+          <div class="flex flex-col gap-3">
+            <a href="https://instagram.com/akusta.ai" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-between px-5 py-3.5 rounded-xl border border-line bg-card hover:border-ink/30 transition-colors group">
+              <span class="text-sm font-medium text-ink">Instagram</span>
+              <span class="font-mono text-xs text-muted group-hover:text-ink transition-colors">@akusta.ai ↗</span>
+            </a>
+            <a href="mailto:hello@akusta.ai"
+              class="inline-flex items-center justify-between px-5 py-3.5 rounded-xl border border-line bg-card hover:border-ink/30 transition-colors group">
+              <span class="text-sm font-medium text-ink">Direct Email</span>
+              <span class="font-mono text-xs text-muted group-hover:text-ink transition-colors">hello@akusta.ai ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Netlify Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-line bg-card p-6 sm:p-8">
+            <form
+              id="akusta-contact-form"
+              name="akusta-contact"
+              method="POST"
+              data-netlify="true"
+              class="space-y-5"
+            >
+              <!-- Required hidden input for Netlify Forms -->
+              <input type="hidden" name="form-name" value="akusta-contact" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                    Name / Brand *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Alex — Lumiera"
+                    class="w-full px-4 py-3 rounded-xl bg-bg border border-line text-sm text-ink placeholder-neutral-600 focus:outline-none focus:border-ink transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                    Email *
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="founder@brand.com"
+                    class="w-full px-4 py-3 rounded-xl bg-bg border border-line text-sm text-ink placeholder-neutral-600 focus:outline-none focus:border-ink transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-focus" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                  Project Focus *
+                </label>
+                <select
+                  id="contact-focus"
+                  name="project_focus"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-bg border border-line text-sm text-ink focus:outline-none focus:border-ink transition-colors"
+                >
+                  <option value="Brand Commercial / AI Ad">Brand Commercial / AI Ad</option>
+                  <option value="AI UGC Ad Variations">AI UGC Ad Variations</option>
+                  <option value="AI Product Photography / Stills">AI Product Photography / Stills</option>
+                  <option value="Cinematic AI Film / Action Sequence">Cinematic AI Film / Action Sequence</option>
+                  <option value="Monthly Creative Retainer">Monthly Creative Retainer</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tell us about your product, target format, or link to your store..."
+                  class="w-full px-4 py-3 rounded-xl bg-bg border border-line text-sm text-ink placeholder-neutral-600 focus:outline-none focus:border-ink transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                id="contact-submit-btn"
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-full bg-ink text-bg text-sm font-medium hover:bg-neutral-200 transition-colors"
+              >
+                Send Inquiry
+              </button>
+            </form>
+
+            <!-- Client-Side Confirmation State -->
+            <div id="form-success" class="hidden py-10 text-center">
+              <div class="w-10 h-10 rounded-full border border-line bg-bg flex items-center justify-center mx-auto mb-4">
+                <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-medium text-ink mb-2">Inquiry received.</h3>
+              <p class="text-sm text-muted max-w-md mx-auto mb-6">
+                Thanks for reaching out to Akusta.ai. We’ll review your brief and reply shortly.
+              </p>
+              <button type="button" onclick="resetContactForm()" class="font-mono text-xs uppercase tracking-wider text-muted hover:text-ink underline underline-offset-4 transition-colors">
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       5. MINIMAL FOOTER
+  ===================================================================== -->
+  <footer class="border-t border-line py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted">© 2026 AKUSTA.AI — AI Video Production &amp; Visual Direction</p>
+      <div class="flex items-center gap-6 text-xs text-muted">
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#contact" class="hover:text-ink transition-colors">Start a Project</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULL-SCREEN NATURAL-ASPECT-RATIO LIGHTBOX MODAL
+  ===================================================================== -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/95 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <!-- Close Button -->
+    <button
+      id="lightbox-close-btn"
+      type="button"
+      aria-label="Close lightbox"
+      class="fixed top-5 right-5 w-10 h-10 rounded-full border border-line bg-card text-ink flex items-center justify-center hover:border-ink/50 transition-colors z-50"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="flex flex-col items-center justify-center max-w-[90vw] w-full">
+      <!-- Video Player (Natural aspect ratio, audio enabled, full native controls) -->
+      <video
+        id="lightbox-video"
+        class="hidden max-h-[80vh] max-w-[90vw] w-auto h-auto object-contain rounded-xl border border-line bg-bg"
+        controls
+        playsinline
+      ></video>
+
+      <!-- Image Viewer (Natural aspect ratio) -->
+      <img
+        id="lightbox-image"
+        src=""
+        alt=""
+        class="hidden max-h-[80vh] max-w-[90vw] w-auto h-auto object-contain rounded-xl border border-line bg-bg"
+      />
+
+      <!-- Missing File Fallback inside Lightbox -->
+      <div
+        id="lightbox-fallback"
+        class="hidden w-full max-w-md aspect-video rounded-xl border border-line bg-card editorial-grid flex flex-col items-center justify-center p-8 text-center"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-widest text-muted mb-3">Local File Not Found</span>
+        <p class="font-display text-base font-medium text-ink mb-2">Drop your file into the media folder:</p>
+        <code id="lightbox-fallback-path" class="font-mono text-xs text-ink bg-bg border border-line px-3 py-1.5 rounded-lg break-all"></code>
+      </div>
+
+      <!-- Lightbox Caption Bar -->
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full max-w-3xl px-1">
+        <div>
+          <p id="lightbox-badge" class="font-mono text-[10px] uppercase tracking-widest text-muted"></p>
+          <h3 id="lightbox-title" class="font-display text-lg sm:text-xl font-medium text-ink"></h3>
+        </div>
+        <p id="lightbox-subtitle" class="text-xs sm:text-sm text-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PORTFOLIO DATA & INTERACTION SCRIPT
+  ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * PORTFOLIO ITEMS — DROP THESE EXACT FILES INTO "./media/"
+     * =====================================================================
+     * Folder structure for Netlify Drag & Drop:
+     *   akusta-portfolio/
+     *   ├── index.html
+     *   └── media/
+     *       ├── lumiera.mp4
+     *       ├── samsung.mp4
+     *       ├── ruffles.mp4
+     *       ├── action-1.mp4
+     *       ├── action-2.mp4
+     *       └── kolone.jpg
+     */
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'lumiera',
+        type: 'video',
+        category: 'brand',
+        file: './media/lumiera.mp4',
+        badge: 'COSMETICS · AI AD',
+        title: 'Lumiera',
+        subtitle: 'AI cosmetic commercial & beauty showcase',
+        placeholderRatio: 'aspect-[4/5]',
+      },
+      {
+        id: 'samsung',
+        type: 'video',
+        category: 'brand',
+        file: './media/samsung.mp4',
+        badge: 'TECH · PRODUCT AD',
+        title: 'Samsung',
+        subtitle: 'AI tech product reveal & campaign visual',
+        placeholderRatio: 'aspect-video',
+      },
+      {
+        id: 'ruffles',
+        type: 'video',
+        category: 'brand',
+        file: './media/ruffles.mp4',
+        badge: 'FMCG · COMMERCIAL',
+        title: 'Ruffles',
+        subtitle: 'High-impact AI snack ad & sensory pacing',
+        placeholderRatio: 'aspect-[4/5]',
+      },
+      {
+        id: 'action-1',
+        type: 'video',
+        category: 'cinematic',
+        file: './media/action-1.mp4',
+        badge: 'ORIGINAL · ACTION FILM',
+        title: 'Action Sequence I',
+        subtitle: 'Cinematic AI action & dynamic camera choreography',
+        placeholderRatio: 'aspect-video',
+      },
+      {
+        id: 'action-2',
+        type: 'video',
+        category: 'cinematic',
+        file: './media/action-2.mp4',
+        badge: 'ORIGINAL · ACTION FILM',
+        title: 'Action Sequence II',
+        subtitle: 'High-intensity AI stunt & lighting direction',
+        placeholderRatio: 'aspect-video',
+      },
+      {
+        id: 'kolone',
+        type: 'image',
+        category: 'stills',
+        file: './media/kolone.jpg',
+        badge: 'PRODUCT PHOTO · STILL',
+        title: 'KOLONE',
+        subtitle: 'AI-directed studio product photography',
+        placeholderRatio: 'aspect-[4/5]',
+      },
+    ];
+
+    const FILTERS = [
+      { key: 'all', label: 'All' },
+      { key: 'brand', label: 'Brand Ads' },
+      { key: 'cinematic', label: 'Cinematic' },
+      { key: 'stills', label: 'Stills' },
+    ];
+
+    let activeFilter = 'all';
+    const missingFiles = new Set();
+
+    // DOM References
+    const filterBar = document.getElementById('filter-bar');
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxFallback = document.getElementById('lightbox-fallback');
+    const lightboxFallbackPath = document.getElementById('lightbox-fallback-path');
+    const lightboxBadge = document.getElementById('lightbox-badge');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxSubtitle = document.getElementById('lightbox-subtitle');
+
+    // Render Filter Pills
+    function renderFilters() {
+      filterBar.innerHTML = FILTERS.map((f) => {
+        const isActive = f.key === activeFilter;
+        return `
+          <button
+            type="button"
+            onclick="setFilter('${f.key}')"
+            class="px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+              isActive
+                ? 'bg-ink text-bg'
+                : 'border border-line text-muted hover:text-ink hover:border-ink/30'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setFilter = function (key) {
+      activeFilter = key;
+      renderFilters();
+      renderMasonryGrid();
+    };
+
+    // Render Natural-Aspect-Ratio Masonry Cards
+    function renderMasonryGrid() {
+      const items = activeFilter === 'all'
+        ? PORTFOLIO_ITEMS
+        : PORTFOLIO_ITEMS.filter((item) => item.category === activeFilter);
+
+      portfolioGrid.innerHTML = items.map((item) => {
+        const isVideo = item.type === 'video';
+        const mediaTag = isVideo
+          ? `
+            <video
+              id="media-${item.id}"
+              src="${item.file}#t=0.1"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+            ></video>
+          `
+          : `
+            <img
+              id="media-${item.id}"
+              src="${item.file}"
+              alt="${item.title} — ${item.subtitle}"
+              loading="lazy"
+              class="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          `;
+
+        return `
+          <article
+            class="break-inside-avoid mb-6 group cursor-pointer rounded-2xl border border-line bg-card overflow-hidden hover:border-ink/30 transition-colors"
+            data-id="${item.id}"
+            onclick="openLightbox('${item.id}')"
+          >
+            <!-- Media Container (Natural ratio when loaded; placeholderRatio when missing) -->
+            <div class="relative w-full overflow-hidden bg-bg">
+              ${mediaTag}
+
+              <!-- Monochrome Placeholder (Shown automatically if local file is missing) -->
+              <div
+                id="fallback-${item.id}"
+                class="hidden ${item.placeholderRatio} w-full bg-card editorial-grid flex flex-col justify-between p-5"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-muted">${item.type.toUpperCase()}</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-muted border border-line px-2 py-0.5 rounded-full">Awaiting File</span>
+                </div>
+
+                <div class="my-auto text-center px-2">
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-muted mb-2">Drop File In Folder</p>
+                  <code class="font-mono text-[11px] text-ink bg-bg border border-line px-2.5 py-1.5 rounded-lg inline-block break-all">
+                    ${item.file}
+                  </code>
+                </div>
+
+                <div class="h-px w-full bg-line"></div>
+              </div>
+
+              <!-- Subtle Format Indicator -->
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-bg/80 border border-line backdrop-blur-sm pointer-events-none">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink">${item.badge}</span>
+              </div>
+
+              ${isVideo ? `
+                <div class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-ink/90 text-bg flex items-center justify-center transition-transform duration-300 group-hover:scale-110 pointer-events-none">
+                  <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="p-4 sm:p-5">
+              <h3 class="font-display text-base sm:text-lg font-medium text-ink leading-snug mb-1 group-hover:text-neutral-300 transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                ${item.subtitle}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach missing-file handlers and hover autoplay for videos
+      items.forEach((item) => {
+        const mediaEl = document.getElementById(`media-${item.id}`);
+        const fallbackEl = document.getElementById(`fallback-${item.id}`);
+        const cardEl = mediaEl.closest('article');
+
+        mediaEl.addEventListener('error', () => {
+          missingFiles.add(item.id);
+          mediaEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+        });
+
+        if (item.type === 'video') {
+          cardEl.addEventListener('mouseenter', () => {
+            if (!missingFiles.has(item.id)) {
+              mediaEl.play().catch(() => {});
+            }
+          });
+
+          cardEl.addEventListener('mouseleave', () => {
+            if (!missingFiles.has(item.id)) {
+              mediaEl.pause();
+              mediaEl.currentTime = 0.1;
+            }
+          });
+        }
+      });
+    }
+
+    // Open Full-Screen Natural-Aspect-Ratio Lightbox
+    window.openLightbox = function (id) {
+      const item = PORTFOLIO_ITEMS.find((p) => p.id === id);
+      if (!item) return;
+
+      lightboxBadge.textContent = item.badge;
+      lightboxTitle.textContent = item.title;
+      lightboxSubtitle.textContent = item.subtitle;
+
+      // Reset views
+      lightboxVideo.classList.add('hidden');
+      lightboxImage.classList.add('hidden');
+      lightboxFallback.classList.add('hidden');
+
+      if (missingFiles.has(item.id)) {
+        lightboxFallbackPath.textContent = item.file;
+        lightboxFallback.classList.remove('hidden');
+      } else if (item.type === 'video') {
+        lightboxVideo.src = item.file;
+        lightboxVideo.muted = false;
+        lightboxVideo.classList.remove('hidden');
+        lightboxVideo.play().catch(() => {
+          lightboxVideo.muted = true;
+          lightboxVideo.play().catch(() => {});
+        });
+      } else {
+        lightboxImage.src = item.file;
+        lightboxImage.alt = item.title;
+        lightboxImage.classList.remove('hidden');
+      }
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.load();
+      lightboxImage.removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // Netlify AJAX Form Handling (Prevents page reload while submitting to Netlify)
+    const contactForm = document.getElementById('akusta-contact-form');
+    const formSuccess = document.getElementById('form-success');
+    const submitBtn = document.getElementById('contact-submit-btn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const formData = new FormData(contactForm);
+        await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString(),
+        });
+      } catch (err) {
+        // Gracefully show confirmation even when testing locally via file://
+      }
+
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Inquiry';
+    });
+
+    window.resetContactForm = function () {
+      contactForm.reset();
+      formSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    };
+
+    // Initialize
+    renderFilters();
+    renderMasonryGrid();
+  </script>
+</body>
+</html>
